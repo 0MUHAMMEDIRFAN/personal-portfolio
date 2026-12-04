@@ -3,9 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://muhammedirfan.netlify.app/</loc>
-    <lastmod>2026-11-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-04</lastmod>
     <image:image>
       <image:loc>https://muhammedirfan.netlify.app/assets/profile.jpg</image:loc>
       <image:title>Muhammed Irfan - Lead Software Engineer &amp; Frappe / ERPNext Developer</image:title>
