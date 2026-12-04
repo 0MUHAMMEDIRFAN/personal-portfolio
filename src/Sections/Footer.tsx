@@ -36,23 +36,32 @@ const Footer: React.FC = () => {
                     ))}
                 </div>
 
-                {/* Direct quick links */}
+                {/* Public profiles and project links */}
                 <div className="flex flex-wrap justify-center items-center gap-6 text-xs text-secondary-alt">
                     <a href="https://www.linkedin.com/in/0muhammedirfan" target="_blank" rel="noopener noreferrer" className="hover:text-tertiary transition-colors">
-                        LinkedIn (0muhammedirfan)
+                        Muhammed Irfan on LinkedIn
                     </a>
                     <span>•</span>
                     <a href="https://github.com/0MUHAMMEDIRFAN" target="_blank" rel="noopener noreferrer" className="hover:text-tertiary transition-colors">
-                        GitHub (0MUHAMMEDIRFAN)
+                        0MUHAMMEDIRFAN on GitHub
                     </a>
                     <span>•</span>
                     <a href="https://www.instagram.com/0muhammedirfan" target="_blank" rel="noopener noreferrer" className="hover:text-tertiary transition-colors">
                         Instagram (@0muhammedirfan)
                     </a>
                     <span>•</span>
+                    <a href="https://stackoverflow.com/users/19300114/0muhammedirfan" target="_blank" rel="noopener noreferrer" className="hover:text-tertiary transition-colors">
+                        0MUHAMMEDIRFAN on Stack Overflow
+                    </a>
+                    <span>•</span>
                     <a href="https://linktr.ee/0muhammedirfan" target="_blank" rel="noopener noreferrer" className="hover:text-tertiary transition-colors">
                         Linktree
                     </a>
+                </div>
+
+                <div className="flex flex-wrap justify-center gap-4 text-sm">
+                    <a className="text-tertiary hover:underline" href="https://zeronexa.in/">ZERO NEXA</a>
+                    <a className="text-tertiary hover:underline" href="https://erpautogen.zeronexa.in/">ERP AutoGen</a>
                 </div>
 
                 {/* Copyright info */}
