@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import Scene3d from '../lib/Scene3d';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
@@ -6,12 +6,21 @@ import gsap from 'gsap';
 import contents from '../../contents.json';
 
 const Banner: React.FC = () => {
+    const [showPortrait, setShowPortrait] = useState(false);
     useEffect(() => {
         let screen: THREE.Object3D | undefined;
-        const bannerScene = new Scene3d('Banner3dImage', 'Banner3dParent');
-        bannerScene.initialize();
-        bannerScene.animate();
-        bannerScene.bounceAnimate();
+        let scene: Scene3d | undefined;
+        try {
+            scene = new Scene3d('Banner3dImage', 'Banner3dParent');
+            scene.initialize();
+            scene.animate();
+            scene.bounceAnimate();
+        } catch {
+            scene?.destroy();
+            setShowPortrait(true);
+            return;
+        }
+        const bannerScene = scene;
 
         const loader = new GLTFLoader();
         loader.load(
@@ -164,7 +173,11 @@ const Banner: React.FC = () => {
 
                 {/* 3D Model Container */}
                 <div className="w-full md:w-5/12 max-w-[480px]" id="Banner3dParent">
-                    <canvas id="Banner3dImage" className="w-full aspect-[7/5]" />
+                    {showPortrait ? (
+                        <img src="/assets/profile.jpg" width={460} height={460} alt="Muhammed Irfan" className="mx-auto aspect-square w-full max-w-72 rounded-3xl border border-white/10 object-cover" />
+                    ) : (
+                        <canvas id="Banner3dImage" className="w-full aspect-[7/5]" aria-hidden="true" />
+                    )}
                 </div>
             </div>
         </section>
