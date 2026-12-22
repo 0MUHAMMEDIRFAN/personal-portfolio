@@ -51,3 +51,31 @@
   position: absolute;
   bottom: 5px;
 }
+
+#home {
+  background: radial-gradient(ellipse at 78% 42%, #1ce4800d, transparent 48%);
+}
+.hero-detail { padding-top: 4rem; }
+#Banner3dParent.hero-stage {
+  background-size: cover;
+  border-radius: 50%;
+}
+@media (min-width: 768px) {
+  .hero-intro, .hero-detail {
+    min-height: 100svh;
+    padding-block: 7rem 4rem;
+  }
+  #Banner3dParent.hero-stage {
+    position: sticky;
+    top: max(6rem, calc(50svh - min(13vw, 171px) + 2rem));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  .hero-intro, .hero-detail { min-height: auto; }
+  .hero-detail { padding-top: 2rem; }
+  #Banner3dParent.hero-stage { position: relative; top: auto; }
+  @media (min-width: 768px) {
+    #Banner3dParent.hero-stage { margin-top: 8rem; }
+  }
+}
