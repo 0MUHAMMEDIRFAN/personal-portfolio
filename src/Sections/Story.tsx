@@ -9,6 +9,8 @@ const chapters = [
   ['02 / Logic', 'Inside the stack', 'I build custom Frappe workflows that connect purchasing, sales and invoicing in ERPNext.'],
   ['03 / Connections', 'Live signals', 'I connect business systems to WhatsApp through the Cloud API, bringing updates into the conversation.'],
   ['04 / Practice', 'Built together', 'I contribute to the open-source Frappe framework and review code and architecture.'],
+  ['05 / Code', 'At the keyboard', 'A few lines of Python ask Frappe for the latest sales orders. Scroll to see the result.'],
+  ['06 / Preview', 'From code to screen', 'This sample dashboard groups orders by status so the team can see what still needs attention.'],
 ];
 
 export default function Story() {
@@ -55,7 +57,7 @@ export default function Story() {
         </div>
       </div>
     </section>
-    <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 mx-auto max-w-6xl px-6 py-16">
+    <div className="story-stats grid grid-cols-2 lg:grid-cols-4 gap-6 mx-auto max-w-6xl px-6 py-16">
       {contents.stats.map(stat => <div key={stat.label}>
         <strong className="text-tertiary text-2xl">{stat.value}</strong>
         <p>{stat.label}</p>
