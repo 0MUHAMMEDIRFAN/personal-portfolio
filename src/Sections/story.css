@@ -1,0 +1,43 @@
+.story { height: 560svh; }
+.story-view {
+  position: sticky; top: 0; height: 100svh; overflow: hidden;
+  background: #eef0e9; color: #111c1a;
+}
+.story-view canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.story-copy { position: absolute; left: 7%; top: 51%; width: 43%; transform: translateY(-50%); }
+.story-copy:not(:first-of-type) { opacity: 0; }
+.story-copy:nth-of-type(even) { left: 56%; width: 39%; }
+.story-copy small, .story-nav {
+  font: 600 clamp(10px, .88vw, 14px) monospace; letter-spacing: .08em; text-transform: uppercase;
+}
+.story-copy small::before {
+  content: ''; display: inline-block; width: .7em; height: .7em;
+  background: #13b578; margin-right: 1em; border-radius: 50%;
+}
+.story-copy :is(h1,h2) {
+  margin: .23em 0; font: 700 min(7.6vw, 13vh)/.95 Arial, sans-serif;
+  letter-spacing: -.075em; text-wrap: balance;
+}
+.story-copy p { max-width: 35ch; font-size: clamp(15px,1.34vw,22px); line-height: 1.55; }
+.story-nav {
+  position: absolute; inset: auto 7% 5%; display: flex;
+  align-items: center; gap: 2em; padding-block: 8px;
+}
+.story-nav i { overflow: hidden; flex: 1; background: #83928e55; height: 2px; }
+.story-nav b { display: block; background: currentColor; height: 100%; transform-origin: left; transform: scaleX(0); }
+.story-nav a { padding-block: 10px; }
+.story-nav a:hover { text-decoration: underline; }
+@media (max-width: 767px), (max-aspect-ratio: 1/1) {
+  .story-copy, .story-copy:nth-of-type(even) { left: 6%; width: 88%; top: 60%; transform: none; }
+  .story-copy :is(h1,h2) { font-size: min(10vw, 6.4svh); margin: .18em 0; }
+  .story-copy br { display: none; }
+  .story-copy p { font-size: clamp(13px, 1.9svh, 18px); max-width: 48ch; }
+  .story-nav { bottom: 1%; left: 6%; right: 6%; gap: .75em; letter-spacing: 0; }
+}
+@media (max-height: 520px) {
+  .story-copy, .story-copy:nth-of-type(even) { top: 55%; transform: translateY(-50%); width: 45%; left: 4%; }
+  .story-copy:nth-of-type(even) { left: 53%; }
+  .story-copy :is(h1,h2) { font-size: 8vh; }
+  .story-copy p { font-size: 12px; }
+  .story-nav { bottom: 0; }
+}
