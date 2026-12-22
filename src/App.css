@@ -52,14 +52,7 @@
   bottom: 5px;
 }
 
-#home {
-  background: radial-gradient(ellipse at 78% 42%, #1ce4800d, transparent 48%);
-}
 .hero-detail { padding-top: 4rem; }
-#Banner3dParent.hero-stage {
-  background-size: cover;
-  border-radius: 50%;
-}
 @media (min-width: 768px) {
   .hero-intro, .hero-detail {
     min-height: 100svh;
