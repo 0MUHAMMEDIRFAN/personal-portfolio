@@ -23,8 +23,8 @@ export function mount(root: HTMLElement, fallback: () => void) {
   const focus = new T.Group(), chip = new T.Group();
   scene.add(focus);
   focus.add(chip);
-  const laptop = buildLaptop(focus);
-  const end = words.length - 1;
+  const laptop = buildLaptop(focus, view.querySelector<HTMLElement>(".work-display")!, fallback);
+  const end = words.length + 1;
   const key = new T.DirectionalLight(0xfff9ed, 3);
   const rim = new T.DirectionalLight(0x8bffe3, 2);
   rim.position.set(-3, 2, -1);
@@ -124,6 +124,7 @@ export function mount(root: HTMLElement, fallback: () => void) {
     travel = Math.max(1, root.offsetHeight - height);
     renderer.setPixelRatio(Math.min(devicePixelRatio, 1.6));
     renderer.setSize(width, height, false);
+    lastPaint = -1;
     scale = compact ? Math.min(width * .134, height * .063) : Math.min(width * .081, height * .114);
     scale = Math.max(1, scale);
     camera.right = width / scale / 2;
@@ -132,9 +133,12 @@ export function mount(root: HTMLElement, fallback: () => void) {
     camera.bottom = -camera.top;
     camera.updateProjectionMatrix();
   }
+  let previousTime = 0, lastPaint = -1;
   function draw(time: number) {
+    const blend = 1 - Math.exp(-Math.max(1, time - previousTime) / 84);
+    previousTime = time;
     const target = Math.min(end, Math.max(0, -root.getBoundingClientRect().top / travel * end));
-    progress = progress < 0 || Math.abs(target - progress) < .001 ? target : progress + (target - progress) * .18;
+    progress = progress < 0 || target === end || Math.abs(target - progress) < .001 ? target : progress + (target - progress) * blend;
     const p = progress, t = time / 1000;
     const night = ease((p - 1.94) / .84);
     const assemble = ease((p - .16) / .58);
@@ -142,6 +146,12 @@ export function mount(root: HTMLElement, fallback: () => void) {
     const field = ease((p - 2.18) / .72) - ease((p - 3.08) / .81);
     const side = Math.cos(Math.PI * ease(p % 1)) * (Math.floor(p) % 2 ? -1 : 1);
     focus.position.set(compact ? 0 : width * .227 * side / scale, compact ? height * .15 / scale : -.12, 0);
+    const align = ease((p - 5.24) / .64);
+    const zoom = ease((p - 6.06) / .94);
+    focus.position.x *= 1 - align;
+    focus.position.y = T.MathUtils.lerp(focus.position.y, height * .04 * (1 - zoom) / scale, align);
+    bar.parentElement!.parentElement!.style.opacity = String(1 - ease((p - 5.42) / .42));
+    bar.parentElement!.parentElement!.inert = p > 5.75;
     view.style.backgroundColor = new T.Color(0xeef0e9).lerp(new T.Color(0x161b1e), night).getStyle();
     view.style.color = night > .8 ? '#effff7' : '#122420';
     bar.style.transform = 'scaleX(' + (.025 + p / end * .975) + ')';
@@ -155,8 +165,9 @@ export function mount(root: HTMLElement, fallback: () => void) {
     shadow.position.set(-.52 * Math.cos(p * 2), -2.03 - spread * .6, -4);
     shadow.material.opacity = assemble * (1 - night) * .62;
     const dock = ease((p - 4.07) / .51);
-    laptop(p, t);
-    focus.scale.setScalar(1 + (compact ? .22 : 0) * ease((p - 4.4) / .4));
+
+    focus.scale.setScalar(1 + (compact ? .22 : 0) * ease((p - 4.4) / .4) * (1 - align));
+    laptop.draw(p, t, width, height, scale * focus.scale.x);
     chip.visible = assemble > 0 && dock < 1;
     chip.position.y = -.74 * dock;
     chip.scale.setScalar(assemble * (1 - dock) * (1 - spread * .16 - field * .35));
@@ -184,7 +195,9 @@ export function mount(root: HTMLElement, fallback: () => void) {
       }
       attribute.needsUpdate = true;
     }
-    renderer.render(scene, camera);
+    // The HTML workspace needs no continuous GPU updates once the lid is aligned.
+    if (p < 5.88 || p !== lastPaint) renderer.render(scene, camera);
+    lastPaint = p;
     if (visible) frame = requestAnimationFrame(draw);
   }
   function move(event: PointerEvent) {
@@ -194,6 +207,7 @@ export function mount(root: HTMLElement, fallback: () => void) {
     visible = entry.isIntersecting;
     cancelAnimationFrame(frame);
     if (visible) frame = requestAnimationFrame(draw);
+    else if (entry.boundingClientRect.bottom <= 0) draw(performance.now());
   });
   resize();
   observer.observe(root);
@@ -215,6 +229,7 @@ export function mount(root: HTMLElement, fallback: () => void) {
         object.material.dispose();
       }
     });
+    laptop.dispose();
     renderer.dispose();
   };
 }

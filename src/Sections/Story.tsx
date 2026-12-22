@@ -1,3 +1,4 @@
+import WorkDisplay from './WorkDisplay';
 import { useEffect, useRef, useState } from 'react';
 import contents from '../../contents.json';
 import Banner from './Banner';
@@ -9,8 +10,7 @@ const chapters = [
   ['02 / Logic', 'Inside the stack', 'I build custom Frappe workflows that connect purchasing, sales and invoicing in ERPNext.'],
   ['03 / Connections', 'Live signals', 'I connect business systems to WhatsApp through the Cloud API, bringing updates into the conversation.'],
   ['04 / Practice', 'Built together', 'I contribute to the open-source Frappe framework and review code and architecture.'],
-  ['05 / Code', 'At the keyboard', 'A few lines of Python ask Frappe for the latest sales orders. Scroll to see the result.'],
-  ['06 / Preview', 'From code to screen', 'This sample dashboard groups orders by status so the team can see what still needs attention.'],
+  ['05 / Code', 'At the keyboard', 'From a few lines of React to the portfolio you’re exploring. Scroll into the screen or choose a section.'],
 ];
 
 export default function Story() {
@@ -40,6 +40,7 @@ export default function Story() {
   if (fallback) return <Banner />;
   return <>
     <section id="home" ref={root} className="story">
+      <span id="workspace" aria-hidden="true" />
       <div className="story-view">
         <canvas aria-hidden="true" />
         {chapters.map(([label, title, copy], index) => (
@@ -49,8 +50,9 @@ export default function Story() {
             <p>{copy}</p>
           </div>
         ))}
+        <WorkDisplay />
         <div className="story-nav">
-          <span aria-hidden="true">Scroll ↓</span>
+          <a href="#workspace">Open portfolio ↓</a>
           <i aria-hidden="true"><b /></i>
           <a href="#skills">Explore skills ↘</a>
           <a href="#experience">Experience ↘</a>
