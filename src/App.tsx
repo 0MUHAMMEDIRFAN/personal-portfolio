@@ -1,6 +1,6 @@
 import './App.css';
 import TopBar from './Sections/Topbar';
-import Banner from './Sections/Banner';
+import Banner from './Sections/Story';
 // import Projects from './Sections/Projects'; // Hidden as requested
 import Skills from './Sections/Skills';
 import LinkedInPosts from './Sections/LinkedInPosts';
