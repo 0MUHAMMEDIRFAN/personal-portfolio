@@ -12,6 +12,7 @@ class Scene3d {
     controls: OrbitControls;
     canvas: HTMLCanvasElement;
     loadedModel: GLTF | undefined;
+    private visibilityObserver: IntersectionObserver;
     private animFrameId: number | null = null;
     private bounceFrameId: number | null = null;
     private isDestroyed = false;
@@ -51,6 +52,16 @@ class Scene3d {
 
         this.resizeHandler = () => this.onWindowResize();
         this.dragOutHandler = () => this.onDragOut();
+        this.visibilityObserver = new IntersectionObserver(([entry]) => {
+            if (this.isDestroyed) return;
+            if (!entry.isIntersecting && this.animFrameId !== null) {
+                cancelAnimationFrame(this.animFrameId);
+                this.animFrameId = null;
+            } else if (entry.isIntersecting && this.animFrameId === null) {
+                this.animate();
+            }
+        });
+        this.visibilityObserver.observe(canvas);
     }
 
     initialize() {
@@ -85,7 +96,7 @@ class Scene3d {
     }
 
     onDragOut() {
-        if (this.isDestroyed) return;
+        if (this.isDestroyed || !this.controls.enabled) return;
         setTimeout(() => {
             if (!this.isDestroyed) {
                 gsap.to(this.camera.position, { x: -200, y: 150, z: 500, duration: 1, ease: 'back.out(1.2)' });
@@ -122,13 +133,16 @@ class Scene3d {
 
     destroy() {
         this.isDestroyed = true;
+        this.visibilityObserver.disconnect();
         if (this.animFrameId !== null) cancelAnimationFrame(this.animFrameId);
         if (this.bounceFrameId !== null) cancelAnimationFrame(this.bounceFrameId);
         window.removeEventListener('resize', this.resizeHandler);
         window.removeEventListener('mouseup', this.dragOutHandler);
         window.removeEventListener('touchend', this.dragOutHandler);
         this.controls.dispose();
+        this.renderer.dispose();
     }
 }
 
 export default Scene3d;
+

@@ -10,7 +10,7 @@ import Footer from './Sections/Footer';
 
 function App() {
   return (
-    <div className="bg-primary text-secondary min-h-screen overflow-x-hidden">
+    <div className="bg-primary text-secondary min-h-screen overflow-x-clip">
       <TopBar />
       <main>
         <Banner />
@@ -27,3 +27,4 @@ function App() {
 }
 
 export default App;
+
