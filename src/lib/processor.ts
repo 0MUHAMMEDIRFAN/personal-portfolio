@@ -1,3 +1,4 @@
+import { buildLaptop } from './laptop';
 import * as T from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 
@@ -22,6 +23,8 @@ export function mount(root: HTMLElement, fallback: () => void) {
   const focus = new T.Group(), chip = new T.Group();
   scene.add(focus);
   focus.add(chip);
+  const laptop = buildLaptop(focus);
+  const end = words.length - 1;
   const key = new T.DirectionalLight(0xfff9ed, 3);
   const rim = new T.DirectionalLight(0x8bffe3, 2);
   rim.position.set(-3, 2, -1);
@@ -130,7 +133,7 @@ export function mount(root: HTMLElement, fallback: () => void) {
     camera.updateProjectionMatrix();
   }
   function draw(time: number) {
-    const target = Math.min(4, Math.max(0, -root.getBoundingClientRect().top / travel * 4));
+    const target = Math.min(end, Math.max(0, -root.getBoundingClientRect().top / travel * end));
     progress = progress < 0 || Math.abs(target - progress) < .001 ? target : progress + (target - progress) * .18;
     const p = progress, t = time / 1000;
     const night = ease((p - 1.94) / .84);
@@ -141,7 +144,7 @@ export function mount(root: HTMLElement, fallback: () => void) {
     focus.position.set(compact ? 0 : width * .227 * side / scale, compact ? height * .15 / scale : -.12, 0);
     view.style.backgroundColor = new T.Color(0xeef0e9).lerp(new T.Color(0x161b1e), night).getStyle();
     view.style.color = night > .8 ? '#effff7' : '#122420';
-    bar.style.transform = 'scaleX(' + (.025 + p / 4 * .975) + ')';
+    bar.style.transform = 'scaleX(' + (.025 + p / end * .975) + ')';
     words.forEach((word, i) => {
       const alpha = 1 - ease((Math.abs(p - i) - .21) / .27);
       word.style.opacity = String(alpha);
@@ -151,8 +154,12 @@ export function mount(root: HTMLElement, fallback: () => void) {
     key.position.set(5 * Math.cos(p * 2), 4 * Math.sin(p * 2), 3);
     shadow.position.set(-.52 * Math.cos(p * 2), -2.03 - spread * .6, -4);
     shadow.material.opacity = assemble * (1 - night) * .62;
-    chip.visible = assemble > 0;
-    chip.scale.setScalar(assemble * (1 - spread * .16 - field * .35));
+    const dock = ease((p - 4.07) / .51);
+    laptop(p, t);
+    focus.scale.setScalar(1 + (compact ? .22 : 0) * ease((p - 4.4) / .4));
+    chip.visible = assemble > 0 && dock < 1;
+    chip.position.y = -.74 * dock;
+    chip.scale.setScalar(assemble * (1 - dock) * (1 - spread * .16 - field * .35));
     chip.rotation.set(-.48 - .52 * spread + .07 * Math.sin(t), .38 * Math.cos(p * Math.PI) + tau * ease(p - 2), -.24 + .23 * Math.sin(p * 2));
     tiers.forEach((layer, i) => { layer.position.z = (i - 1) * (.29 + spread * 1.65); });
     ring.rotation.set(.34, t * .24 + p * 2, -.24);
@@ -202,6 +209,7 @@ export function mount(root: HTMLElement, fallback: () => void) {
     canvas.removeEventListener('webglcontextlost', fallback);
     scene.traverse(object => {
       if (object instanceof T.Mesh || object instanceof T.Points) {
+        if (object instanceof T.InstancedMesh) object.dispose();
         object.geometry.dispose();
         object.material.map?.dispose();
         object.material.dispose();
